@@ -1,13 +1,11 @@
 import { GeneratedUI } from "@/lib/getsyntux/GeneratedUI";
-import { createOpenAI } from "@ai-sdk/openai";
+import { createAnthropic } from "@ai-sdk/anthropic";
 
 export const dynamic = "force-dynamic";
 
-const openai = createOpenAI({
-  apiKey: process.env.GPTUNNEL_API_KEY,
-  baseURL: "https://gptunnel.ru",
-});
 
+/* this example uses Claude, but all models are supported! */
+const anthropic = createAnthropic({ apiKey: process.env.CLAUDE_API_KEY })
 
 const user = {
   name: "Alice Johnson",
@@ -30,7 +28,7 @@ export default function Home() {
         </h1>
 
         <GeneratedUI
-          model={openai("claude-3-5-sonnet")}
+          model={anthropic("claude-haiku-4-5-20251001")}
           value={user}
           hint="Display as a user profile card with stats"
         />
