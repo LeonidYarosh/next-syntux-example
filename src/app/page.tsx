@@ -30,7 +30,7 @@ export default function Home() {
         <GeneratedUI
           model={anthropic("claude-haiku-4-5-20251001")}
           value={user}
-          hint="Display as a user profile card with stats"
+          hint="Сделай виджет карточки клиента"
         />
       </main>
     </div>
